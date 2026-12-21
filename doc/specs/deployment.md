@@ -4,7 +4,7 @@
 
 CaddyShack compiles to a single Go binary with all frontend assets embedded via the `embed` package. No installation, no configuration files, no external runtime dependencies (GeoIP CSV is optional).
 
-Building from source requires Go 1.26+, the oldest supported Go release (`go` directive in `go.mod`). Release binaries and the container image are built with the version in the `toolchain` directive (currently go1.27.1), which `actions/setup-go` reads. Keep it on a supported, patched release: a build with an outdated toolchain ships its standard-library vulnerabilities.
+Building from source requires Go 1.26+, the oldest supported Go release (`go` directive in `go.mod`). Release binaries are built with the version in the `toolchain` directive (currently go1.27.5), which `actions/setup-go` reads; the container image uses that version or a newer 1.27 patch release (`GOTOOLCHAIN=auto` in the `Dockerfile`). Keep it on a supported, patched release: a build with an outdated toolchain ships its standard-library vulnerabilities.
 
 ## CLI Flags
 
@@ -37,6 +37,24 @@ Embedded `static/` directory served by `http.FileServer`:
 `static/js/*.js`. The release workflow (on `v*` tags) calls it first; binaries
 and the container image are only built and published when it passes.
 
+## Patching
+
+`.github/workflows/vulnerability-scan.yml` runs `govulncheck` every day against
+the source of the latest release, with the Go version it was built with
+(ADR-011). A finding fails the run and GitHub notifies the maintainer.
+
+| Finding | Release a fix |
+|---------|---------------|
+| Reachable without a login, or already exploited | within 48 hours |
+| Any other finding of the daily scan | within 30 days |
+
+To patch: raise `toolchain` in `go.mod` (`go mod edit -toolchain=go1.x.y`), run
+the tests and `govulncheck`, add a `Security` entry to the changelog, then
+`/release` a patch version. Users have to pull the new image or binary.
+
+`govulncheck` does not cover the JavaScript in `static/vendor/`. Check the
+versions in `static/licenses/credits.json` at <https://osv.dev> before each release.
+
 ## Container Image
 
 Multi-stage build: `golang:1.27-alpine` compiles a static binary (`CGO_ENABLED=0`),
@@ -56,7 +74,7 @@ Multi-stage `Dockerfile`:
 
 ### Docker Compose (`compose.yml`)
 
-Defines the service with port mapping (`8080:8080`) and optional volume mount for the GeoIP CSV.
+Defines the service with port mapping (`127.0.0.1:8080:8080`, reachable from the host only because there is no login) and optional volume mount for the GeoIP CSV.
 
 ### GHCR Images
 
@@ -66,10 +84,10 @@ Architectures: `linux/amd64`, `linux/arm64`
 
 ```sh
 # Pull and run
-docker run -p 8080:8080 ghcr.io/bjblazko/caddyshack:latest
+docker run -p 127.0.0.1:8080:8080 ghcr.io/bjblazko/caddyshack:latest
 
 # With GeoIP
-docker run -p 8080:8080 \
+docker run -p 127.0.0.1:8080:8080 \
   -v /path/to/dbip-country-lite.csv:/data/dbip-country-lite.csv \
   ghcr.io/bjblazko/caddyshack:latest
 ```

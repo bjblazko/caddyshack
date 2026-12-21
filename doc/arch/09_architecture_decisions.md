@@ -18,3 +18,4 @@ Each ADR captures: context (why a decision was needed), the decision taken, and 
 | [ADR-008](adr/ADR-008_single-pass-streaming-analysis.md) | Single-pass streaming log analysis | Accepted |
 | [ADR-009](adr/ADR-009_backend-filter-then-aggregate.md) | Backend filter-then-aggregate with temp file storage | Accepted, amended by ADR-010 |
 | [ADR-010](adr/ADR-010_upload-ttl-cleanup.md) | Delete idle uploads after a TTL | Accepted |
+| [ADR-011](adr/ADR-011_scheduled-vulnerability-scan.md) | Scan the latest release for vulnerabilities every day | Accepted |

@@ -2,7 +2,9 @@ services:
   caddyshack:
     image: ghcr.io/bjblazko/caddyshack:latest
     ports:
-      - "8080:8080"
+      # CaddyShack has no login: reachable from this machine only.
+      # To allow access from other machines, put a proxy with a login in front.
+      - "127.0.0.1:8080:8080"
     volumes:
       - ./data:/app/data:ro  # optional: place dbip-country-lite.csv here for GeoIP support
     restart: unless-stopped

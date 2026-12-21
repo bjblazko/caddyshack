@@ -8,7 +8,7 @@
 
 **Impact:** On a publicly exposed server, an attacker could enumerate log file names via `/api/logs`, analyze server-side logs, or perform denial-of-service by uploading large files repeatedly.
 
-**Mitigation:** Run CaddyShack on a non-public port and protect it with Caddy's `basicauth` directive or a firewall rule. Do not expose it directly to the internet.
+**Mitigation:** `compose.yml` publishes the port on `127.0.0.1` only. Run CaddyShack on a non-public port and protect it with Caddy's `basicauth` directive or a firewall rule. Do not expose it directly to the internet.
 
 ---
 

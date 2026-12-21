@@ -34,7 +34,7 @@ graph TB
     browser["Operator's browser"] -->|"HTTP :8080"| container
 
     subgraph host["Docker host"]
-        subgraph container["ghcr.io/bjblazko/caddyshack:latest\nlinux/amd64 · linux/arm64\nPort 8080:8080"]
+        subgraph container["ghcr.io/bjblazko/caddyshack:latest\nlinux/amd64 · linux/arm64\nPort 127.0.0.1:8080:8080"]
             app["CaddyShack"]
         end
         gvol[/"Volume: dbip-country-lite.csv\n(optional)"/]
@@ -47,12 +47,12 @@ graph TB
 
 **Quick start:**
 ```sh
-docker run -p 8080:8080 ghcr.io/bjblazko/caddyshack:latest
+docker run -p 127.0.0.1:8080:8080 ghcr.io/bjblazko/caddyshack:latest
 ```
 
 **With GeoIP and log access:**
 ```sh
-docker run -p 8080:8080 \
+docker run -p 127.0.0.1:8080:8080 \
   -v /data/dbip-country-lite.csv:/data/dbip-country-lite.csv \
   -v /var/log/caddy:/var/log/caddy:ro \
   ghcr.io/bjblazko/caddyshack:latest

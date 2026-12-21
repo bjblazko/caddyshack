@@ -55,13 +55,13 @@ Images for `linux/amd64` and `linux/arm64` are published to GHCR on every releas
 **Run directly:**
 
 ```sh
-docker run -p 8080:8080 ghcr.io/bjblazko/caddyshack:latest
+docker run -p 127.0.0.1:8080:8080 ghcr.io/bjblazko/caddyshack:latest
 ```
 
 **With GeoIP support** (mount a local `data/` directory containing `dbip-country-lite.csv`):
 
 ```sh
-docker run -p 8080:8080 -v ./data:/app/data:ro ghcr.io/bjblazko/caddyshack:latest
+docker run -p 127.0.0.1:8080:8080 -v ./data:/app/data:ro ghcr.io/bjblazko/caddyshack:latest
 ```
 
 **With Compose** (uses the included [`compose.yml`](compose.yml)):
@@ -71,6 +71,8 @@ docker compose up -d
 # or with Podman:
 podman compose up -d
 ```
+
+Compose publishes the port on `127.0.0.1` only, because CaddyShack has no login. To reach it from other machines, put a reverse proxy with a login in front.
 
 `podman` and `podman compose` are drop-in replacements for all commands above.
 

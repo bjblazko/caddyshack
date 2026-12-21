@@ -1,5 +1,8 @@
 FROM golang:1.27-alpine AS builder
 WORKDIR /build
+# The image defaults to "local", which ignores the toolchain line in go.mod.
+# "auto" fetches that version if the image's Go is older.
+ENV GOTOOLCHAIN=auto
 COPY go.mod ./
 RUN go mod download
 COPY . .
