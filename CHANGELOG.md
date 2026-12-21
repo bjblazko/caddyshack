@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-21
+
+### Security
+
+- Build with Go 1.27.5 (was 1.27.1), which fixes standard-library vulnerabilities in v0.5.0, among them excessive memory use through crafted uploads (CVE-2026-97048, CVE-2026-97050); `govulncheck` now reports none. Update if others can reach your CaddyShack without a login
+- The latest release is scanned for known vulnerabilities every day
+- Container image is built with at least the Go version pinned in `go.mod`
+
+### Changed
+
+- **`compose.yml` now publishes port 8080 on `127.0.0.1` only** (was: on all network interfaces), because CaddyShack has no login. If you use this file and open CaddyShack from another machine, that stops working once you take over the new file: put a reverse proxy with a login in front, or set the port back to `"8080:8080"` if your network is trusted. Pulling the new image alone changes nothing
+- The `docker run` examples in the documentation publish the port on `127.0.0.1` only, too
+
 ## [0.5.0] - 2026-10-04
 
 ### Added
@@ -152,7 +165,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - D3.js and TopoJSON served locally for offline use
 - Single-binary deployment with configurable listen address and GeoIP path
 
-[Unreleased]: https://github.com/bjblazko/caddyshack/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/bjblazko/caddyshack/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/bjblazko/caddyshack/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/bjblazko/caddyshack/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/bjblazko/caddyshack/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/bjblazko/caddyshack/compare/v0.3.0...v0.4.0
